@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SheEarn — Зарабатывай по-женски</title>
+  <meta name="description" content="Платформа для девушек: профессии, мини-курсы, комьюнити, истории успеха. Начни зарабатывать умно и красиво.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.4/dist/framer-motion.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fce7f3 100%); }
+    .btn-primary { @apply bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105; }
+    .btn-outline { @apply border-2 border-rose-400 text-rose-600 hover:bg-rose-50 font-semibold py-3 px-8 rounded-full transition-all duration-300; }
+    .card { @apply bg-white/90 backdrop-blur-sm border border-rose-100 rounded-3xl p-6 shadow-lg hover:shadow-2xl transition-all duration-400 transform hover:-translate-y-2; }
+    .nav-link { @apply text-gray-700 hover:text-rose-600 font-medium transition duration-300; }
+    .page { @apply min-h-screen pt-16; }
+    .hidden-section { @apply hidden; }
+    .progress-bar { @apply h-2 bg-rose-200 rounded-full overflow-hidden; }
+    .progress-fill { @apply h-full bg-gradient-to-r from-rose-500 to-pink-600 transition-all duration-500; }
+    .answer-btn { @apply w-full text-left p-4 rounded-2xl border-2 border-transparent hover:border-rose-400 transition-all duration-300 bg-white/80 backdrop-blur; }
+    .answer-btn.selected { @apply border-rose-500 bg-rose-50 shadow-md; }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-white/80 border-b border-rose-100 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-bold flex items-center justify-center shadow-xl">S</div>
+        <span class="text-xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">SheEarn</span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="#" onclick="showPage('skills'); return false;" class="nav-link">Профессии</a>
+        <a href="#" onclick="showPage('academy'); return false;" class="nav-link">Мини‑курсы</a>
+        <a href="#" onclick="showPage('community'); return false;" class="nav-link">Комьюнити</a>
+        <a href="#" onclick="showPage('stories'); return false;" class="nav-link">Истории</a>
+      </nav>
+      <button onclick="showPage('test')" class="btn-primary">Пройти тест</button>
+    </div>
+  </header>
+
+  <!-- === ГЛАВНАЯ === -->
+  <div id="home" class="page">
+
+    <!-- HERO -->
+    <section class="pt-24 pb-16 px-4">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight">
+            Зарабатывай <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600">по‑женски</span>
+          </h1>
+          <p class="text-xl text-gray-700 leading-relaxed">
+            Умно. Красиво. Экологично. <br>Выбери направление — получи пошаговый план, поддержку и первые деньги.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button onclick="showPage('challenge')" class="btn-primary text-lg px-10">Начать челлендж</button>
+            <button onclick="showPage('test')" class="btn-outline text-lg px-10">Пройти тест</button>
+          </div>
+          <div class="flex flex-wrap gap-6 text-sm text-gray-600">
+            <div class="flex items-center gap-2">Первые 100$ за 14 дней</div>
+            <div class="flex items-center gap-2">Мини‑уроки</div>
+            <div class="flex items-center gap-2">Поддержка 24/7</div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="card p-8 transform hover:scale-105 transition duration-500">
+            <div class="flex items-center gap-3 bg-gradient-to-r from-rose-50 to-pink-50 rounded-2xl px-5 py-4">
+              <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input class="bg-transparent w-full outline-none font-medium" placeholder="Найти профессию..." />
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <button onclick="showPage('profession-design')" class="card p-5 text-center hover:bg-gradient-to-br from-rose-50 to-pink-50">
+                <h4 class="font-bold text-rose-700">Дизайн</h4>
+                <p class="text-xs text-rose-600 mt-1">300–1500$</p>
+              </button>
+              <button onclick="showPage('profession-smm')" class="card p-5 text-center hover:bg-gradient-to-br from-rose-50 to-pink-50">
+                <h4 class="font-bold text-rose-700">SMM</h4>
+                <p class="text-xs text-rose-600 mt-1">400–2000$</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-20 px-4 bg-white/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-extrabold text-center mb-16 bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">Выбери свою профессию</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Профессии -->
+          <button onclick="showPage('profession-design')" class="card group text-left">
+            <h3 class="text-xl font-bold group-hover:text-rose-600 transition">Дизайн и контент</h3>
+            <p class="text-gray-600 mt-2">Figma, Canva, Reels, карусели</p>
+            <div class="mt-6 flex justify-between items-center">
+              <span class="bg-rose-100 text-rose-700 px-4 py-2 rounded-full text-sm font-medium">2–4 недели</span>
+              <span class="text-2xl font-bold text-rose-600">до 1500$</span>
+            </div>
+          </button>
+          <!-- Повтори для остальных -->
+          <button onclick="showPage('profession-smm')" class="card group text-left">SMM / блогинг → до 2000$</button>
+          <button onclick="showPage('profession-beauty')" class="card group text-left">Beauty-услуги → до 2500$</button>
+          <button onclick="showPage('profession-ai')" class="card group text-left">Нейросети → до 1200$</button>
+          <button onclick="showPage('profession-coaching')" class="card group text-left">Коучинг → до 4000$</button>
+          <button onclick="showPage('profession-assistant')" class="card group text-left">Ассистент → до 1500$</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMY, STORIES, FOOTER — аналогично -->
+  </div>
+
+  <!-- === ПОЛНЫЙ ИНТЕРАКТИВНЫЙ ТЕСТ === -->
+  <div id="test" class="page hidden-section">
+    <div class="max-w-3xl mx-auto px-4 py-16">
+      <button onclick="showPage('home')" class="mb-8 text-rose-600 font-medium hover:underline">← На главную</button>
+      <h1 class="text-4xl font-extrabold text-center mb-4">Какую профессию выбрать?</h1>
+      <p class="text-center text-gray-600 mb-12">Пройди тест за 2 минуты — получи персональный план</p>
+
+      <div class="card p-8">
+        <div class="progress-bar mb-8"><div id="progress" class="progress-fill w-0"></div></div>
+        <div id="question-container"></div>
+        <div class="mt-8 flex justify-between">
+          <button id="prev-btn" class="btn-outline" onclick="prevQuestion()">Назад</button>
+          <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Далее</button>
+        </div>
+      </div>
+
+      <div id="result" class="hidden-section mt-12 card p-8 text-center">
+        <h2 class="text-3xl font-bold text-rose-600 mb-4">Твоя профессия: <span id="result-profession"></span></h2>
+        <p class="text-lg mb-6">Ты идеально подойдёшь для этой ниши!</p>
+        <button id="result-btn" class="btn-primary text-lg px-10">Перейти к плану →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === ПРИМЕР СТРАНИЦЫ ПРОФЕССИИ === -->
+  <div id="profession-design" class="page hidden-section">
+    <div class="max-w-5xl mx-auto px-4 py-16">
+      <button onclick="showPage('home')" class="mb-8 text-rose-600 font-medium">← На главную</button>
+      <div class="text-center mb-12">
+        <h1 class="text-5xl font-extrabold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">Дизайн и контент</h1>
+        <p class="text-xl text-gray-600 mt-4">Figma, Canva, Reels — визуал, который продаёт</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-10">
+        <div class="card p-8">
+          <h3 class="text-2xl font-bold mb-6">Что ты получишь</h3>
+          <ul class="space-y-4 text-lg">
+            <li class="flex items-center gap-3">Гайд по Figma за 3 дня</li>
+            <li class="flex items-center gap-3">50 готовых шаблонов Canva</li>
+            <li class="flex items-center gap-3">Сценарии для Reels</li>
+            <li class="flex items-center gap-3">Чек-лист по первым клиентам</li>
+          </ul>
+        </div>
+        <div class="card p-8 bg-gradient-to-br from-rose-50 to-pink-50">
+          <h3 class="text-2xl font-bold mb-6">Твой доход</h3>
+          <p class="text-5xl font-extrabold text-rose-600">300–1500$</p>
+          <p class="text-gray-700 mt-2">в месяц через 2–4 недели</p>
+          <button onclick="showPage('challenge')" class="btn-primary w-full mt-8">Начать прямо сейчас →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-16 px-4 bg-white/80 border-t">
+    <div class="max-w-7xl mx-auto text-center">
+      <p class="text-sm text-gray-500">© 2025 SheEarn. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- JS: ТЕСТ + ПЕРЕКЛЮЧЕНИЕ -->
+  <script>
+    const pages = ['home', 'test', 'profession-design', 'profession-smm', 'profession-beauty', 'profession-ai', 'profession-coaching', 'profession-assistant', 'challenge'];
+    function showPage(id) {
+      pages.forEach(p => document.getElementById(p)?.classList.add('hidden-section'));
+      document.getElementById(id).classList.remove('hidden-section');
+      window.scrollTo(0, 0);
+    }
+
+    // ТЕСТ
+    const questions = [
+      { q: "Сколько времени ты готова уделять в день?", a: ["1–2 часа", "3–5 часов", "5+ часов"] },
+      { q: "Что тебе ближе?", a: ["Креатив", "Общение", "Аналитика"] },
+      { q: "Хочешь работать с людьми?", a: ["Да, люблю", "Только онлайн", "Нет, сама"] },
+      { q: "Готова вложить в старт?", a: ["0–50$", "50–200$", "200+$"] },
+      { q: "Твой стиль?", a: ["Тренды", "Классика", "Эксперименты"] }
+    ];
+    let current = 0;
+    let answers = [];
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('question-container').innerHTML = `
+        <p class="text-xl font-semibold mb-6">${q.q}</p>
+        <div class="space-y-3">
+          ${q.a.map((ans, i) => `
+            <button class="answer-btn ${answers[current] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+              ${ans}
+            </button>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('progress').style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById('prev-btn').style.display = current === 0 ? 'none' : 'block';
+      document.getElementById('next-btn').textContent = current === questions.length - 1 ? 'Завершить' : 'Далее';
+    }
+
+    function selectAnswer(i) {
+      answers[current] = i;
+      document.querySelectorAll('.answer-btn').forEach((b, idx) => b.classList.toggle('selected', idx === i));
+    }
+
+    function nextQuestion() {
+      if (answers[current] === undefined) return alert('Выбери ответ!');
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const score = answers.reduce((a, b) => a + b, 0);
+      const professions = ['Дизайн', 'SMM', 'Beauty', 'Нейросети', 'Коучинг', 'Ассистент'];
+      const result = professions[Math.min(Math.floor(score / 3), 5)];
+      document.getElementById('result-profession').textContent = result + ' и контент';
+      document.getElementById('result-btn').onclick = () => showPage('profession-design');
+      document.getElementById('question-container').innerHTML = '';
+      document.getElementById('result').classList.remove('hidden-section');
+    }
+
+    // Инициализация
+    if (window.location.hash === '#test') showPage('test');
+    renderQuestion();
+  </script>
+
+</body>
+</html>
